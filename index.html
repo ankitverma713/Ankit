@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mera Bachha Surprise</title>
+
+<style>
+    body {
+        background: #E6E6FA; /* Lavender */
+        font-family: Arial, sans-serif;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* CENTER QUESTION */
+    #questionContainer {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 5;
+    }
+
+    #question {
+        font-size: 32px;
+        color: #d1005d;
+        font-weight: bold;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yesBtn {
+        background-color: #ff4da6;
+        color: white;
+    }
+
+    #noBtn {
+        background-color: #999;
+        color: white;
+        position: absolute;
+    }
+
+    /* CENTERED LOVE MESSAGE */
+    #loveContainer {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 10;
+    }
+
+    #loveMsg {
+        font-size: 45px;
+        color: #ff0066;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    #subMsg {
+        font-size: 26px;
+        color: #ff3385;
+    }
+
+    /* Falling hearts + emojis */
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 35px;
+        animation: fall linear forwards;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    /* Falling photos */
+    .falling-photo {
+        position: fixed;
+        top: -120px;
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 12px;
+        animation: fallPhoto linear forwards;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    @keyframes fallPhoto {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- CENTERED QUESTION -->
+<div id="questionContainer">
+    <h1 id="question">Kya Mera Bachha Mujhse Bohot Pyar Karta Hai?</h1>
+
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<!-- CENTERED LOVE MESSAGE -->
+<div id="loveContainer">
+    <div id="loveMsg">❤️I LOVE YOU MERA BACHHA ❤</div>
+    <div id="subMsg">💖Aap meri zindagi ho, mera sab kuch ho, Bohot special ho aap mere liye
+hamesha aap khus raho aur haste raho 💖</div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" src="https://raw.githubusercontent.com/ankitverma713/Surprise3/main/merasong.mp3" preload="auto"></audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const loveContainer = document.getElementById("loveContainer");
+const bgMusic = document.getElementById("bgMusic");
+const questionContainer = document.getElementById("questionContainer");
+
+/* MULTIPLE PHOTO LINKS */
+const photoList = [
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo1.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo2.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo3.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo4.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo5.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo6.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo7.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo8.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo9.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo10.JPG",
+  "https://raw.githubusercontent.com/ankitverma713/Harshi/main/Photo11.JPG"
+];
+
+/* Falling Hearts + Kisses + Love Emojis */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const emojis = ["💖", "💘", "💝", "💗", "💓", "💞", "💋", "❤️"];
+    heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+let heartInterval = null;
+function startHeartShower() {
+    if (heartInterval) return;
+    heartInterval = setInterval(createHeart, 180);
+}
+
+/* Falling Photos */
+function createFallingPhoto() {
+    const img = document.createElement("img");
+    img.src = photoList[Math.floor(Math.random() * photoList.length)];
+    img.classList.add("falling-photo");
+
+    img.style.left = Math.random() * window.innerWidth + "px";
+    img.style.animationDuration = 4 + Math.random() * 3 + "s";
+
+    document.body.appendChild(img);
+
+    setTimeout(() => img.remove(), 8000);
+}
+
+let photoInterval = null;
+function startPhotoShower() {
+    if (photoInterval) return;
+    photoInterval = setInterval(createFallingPhoto, 300);
+}
+
+/* YES BUTTON CLICK */
+yesBtn.addEventListener("click", () => {
+
+    loveContainer.style.display = "block";
+
+    questionContainer.style.display = "none";
+
+    bgMusic.play().catch(() => {});
+
+    startHeartShower();
+    startPhotoShower();
+});
+
+/* NO BUTTON RUNS AWAY */
+function moveNoButton() {
+    const maxX = window.innerWidth - 120;
+    const maxY = window.innerHeight - 60;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", moveNoButton);
+</script>
+
+</body>
+</html>
